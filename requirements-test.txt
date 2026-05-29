@@ -1,0 +1,4 @@
+# Minimal deps for the unit tests — they stub the LLM and touch no heavy ML
+# libraries, so CI's fast path installs only these.
+pydantic>=2.7
+pytest>=8.2

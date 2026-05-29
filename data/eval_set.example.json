@@ -1,0 +1,23 @@
+[
+  {
+    "id": "q1",
+    "question": "REPLACE ME — a real question a user would ask your corpus.",
+    "expected_answer": "The verified correct answer you can check against source text.",
+    "expected_sources": ["some-doc.pdf"],
+    "out_of_corpus": false
+  },
+  {
+    "id": "q2",
+    "question": "Another question whose answer lives in a DIFFERENT source doc.",
+    "expected_answer": "...",
+    "expected_sources": ["another-doc.pdf"],
+    "out_of_corpus": false
+  },
+  {
+    "id": "oof1",
+    "question": "A question your corpus deliberately does NOT cover.",
+    "expected_answer": null,
+    "expected_sources": [],
+    "out_of_corpus": true
+  }
+]

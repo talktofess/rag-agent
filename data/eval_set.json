@@ -1,0 +1,72 @@
+[
+  {
+    "id": "q1",
+    "question": "How long does the Rover X1 battery last on a single charge?",
+    "expected_answer": "4 hours of continuous operation.",
+    "expected_sources": ["acme-rover-x1-specs.md"],
+    "out_of_corpus": false
+  },
+  {
+    "id": "q2",
+    "question": "What is the maximum payload of the Rover X1?",
+    "expected_answer": "5 kg.",
+    "expected_sources": ["acme-rover-x1-specs.md"],
+    "out_of_corpus": false
+  },
+  {
+    "id": "q3",
+    "question": "How long is the warranty on Acme robots?",
+    "expected_answer": "24 months from the date of purchase.",
+    "expected_sources": ["acme-warranty-policy.md"],
+    "out_of_corpus": false
+  },
+  {
+    "id": "q4",
+    "question": "Is the rechargeable battery covered by the warranty, and for how long?",
+    "expected_answer": "Yes, the battery is covered for 12 months as a consumable.",
+    "expected_sources": ["acme-warranty-policy.md"],
+    "out_of_corpus": false
+  },
+  {
+    "id": "q5",
+    "question": "How do I perform a soft reset on the Rover X1?",
+    "expected_answer": "Press and hold the power button for 10 seconds until the status light blinks amber twice.",
+    "expected_sources": ["acme-support-faq.md"],
+    "out_of_corpus": false
+  },
+  {
+    "id": "q6",
+    "question": "What does error code E02 mean?",
+    "expected_answer": "Motor fault — stop operation and open a support ticket.",
+    "expected_sources": ["acme-support-faq.md"],
+    "out_of_corpus": false
+  },
+  {
+    "id": "q7",
+    "question": "What is the return window and is there a restocking fee?",
+    "expected_answer": "30 days from delivery; no fee if unopened, a 15% restocking fee if opened or used.",
+    "expected_sources": ["acme-return-policy.md"],
+    "out_of_corpus": false
+  },
+  {
+    "id": "q8",
+    "question": "How long do refunds take to process?",
+    "expected_answer": "5 to 7 business days after the returned robot is received and inspected.",
+    "expected_sources": ["acme-return-policy.md"],
+    "out_of_corpus": false
+  },
+  {
+    "id": "oof1",
+    "question": "How much does the Rover X2 cost?",
+    "expected_answer": null,
+    "expected_sources": [],
+    "out_of_corpus": true
+  },
+  {
+    "id": "oof2",
+    "question": "Does Acme sell a flying camera drone?",
+    "expected_answer": null,
+    "expected_sources": [],
+    "out_of_corpus": true
+  }
+]
