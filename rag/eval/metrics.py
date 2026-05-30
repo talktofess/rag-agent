@@ -17,3 +17,13 @@ def retrieval_hit(q: LabeledQ, retrieved: list[ScoredChunk]) -> float:
 def refusal_correct(q: LabeledQ, refused: bool) -> float:
     """For out-of-corpus questions, refusing is correct; for in-corpus, answering is."""
     return 1.0 if (q.out_of_corpus == refused) else 0.0
+
+
+def context_precision(q: LabeledQ, retrieved: list[ScoredChunk]) -> float:
+    """Fraction of retrieved chunks that come from an expected source — how much
+    of the context handed to the model was actually relevant (signal vs. noise).
+    """
+    if not q.expected_sources or not retrieved:
+        return 0.0
+    hits = sum(1 for sc in retrieved if sc.chunk.source in q.expected_sources)
+    return hits / len(retrieved)

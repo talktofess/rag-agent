@@ -81,6 +81,10 @@ python -m rag.cli ask "your question here"
 # 3. Write your labeled eval set (copy the template), then score the system:
 Copy-Item .\data\eval_set.example.json .\data\eval_set.json
 python -m rag.cli eval .\data\eval_set.json            # full (LLM judges)
+
+# 4. Layer 4 — sweep configs (naive→hybrid→reranked→by_section→agent) and write
+#    the progression table (offline-demoable with --mock):
+python -m rag.cli grid .\data\eval_set.json --mock --cheap --fresh   # -> results/progression.md
 python -m rag.cli eval .\data\eval_set.json --cheap    # CI-fast, no LLM judges
 
 # 4. Sweep experiments and render the progression table:
@@ -116,18 +120,28 @@ tool (e.g. `calculator`) should handle it — falling back to deterministic
 heuristics if the LLM output is unparseable. Re-run the full eval set with the
 agent on to prove it didn't regress simple questions.
 
-## The four metrics
+## The six metrics
 
 | Metric | How | Cost |
 |---|---|---|
 | `retrieval_hit_rate` | expected source appears in top-k | free |
+| `context_precision` | fraction of retrieved chunks from an expected source (signal vs. noise) | free |
 | `refusal_accuracy` | correct answer/refuse call on in- vs out-of-corpus Qs | free |
+| `citation_coverage` | answered responses that carried a grounding citation | free |
 | `faithfulness` | answer claims supported by context (LLM judge) | 1 judge call/Q |
 | `answer_correctness` | matches the reference answer (LLM judge) | 1 judge call/Q |
 
-The two free metrics are meant to gate **every commit** in CI; the LLM-judged
-ones run on a subset or nightly. **Spot-check the judges against your own human
-grades before trusting them.**
+The four free metrics gate **every commit** in CI; the LLM-judged ones run on a
+subset or nightly. **Spot-check the judges against your own human grades before
+trusting them.**
+
+## Layer 5 — the agent, and proving it doesn't regress
+
+`use_agent=True` plans (decompose multi-part questions → retrieve per
+sub-question → dedup → synthesize). The discipline the scope calls out is
+*proving the agent didn't make easy questions worse*: `tests/test_agent.py`
+runs the full eval set with the agent on vs. off and asserts the easy metrics
+don't drop, and that a multi-part query genuinely pulls from multiple documents.
 
 ## What's left to you (the parts that prove the skill)
 

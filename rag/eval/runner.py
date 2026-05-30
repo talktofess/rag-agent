@@ -65,6 +65,10 @@ def run_eval(
         m: dict[str, float] = {"refusal_accuracy": metrics.refusal_correct(q, ans.refused)}
         if not q.out_of_corpus:
             m["retrieval_hit_rate"] = metrics.retrieval_hit(q, retrieved)
+            m["context_precision"] = metrics.context_precision(q, retrieved)
+        # citation_coverage: when we DID answer, did we ground it with a citation?
+        if not ans.refused:
+            m["citation_coverage"] = 1.0 if ans.citations else 0.0
 
         if use_llm_judges and judge is not None and not ans.refused and ans.text:
             context = build_context(retrieved)
